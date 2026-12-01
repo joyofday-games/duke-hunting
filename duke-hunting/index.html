@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Герцог заказал дичь</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    const im = document.createElement('script');
+    im.type = 'importmap';
+    im.textContent = JSON.stringify({
+      imports: {
+        three: 'https:/' + '/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'
+      }
+    });
+    document.currentScript.after(im);
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ИГРОВОЙ ИНТЕРФЕЙС (HUD) -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div id="hud-target" class="badge">Цель: Заяц</div>
+      <div id="hud-noise" class="badge">Тишина</div>
+      <button id="btn-exit-game" class="btn-small">В меню</button>
+    </div>
+    <div id="crosshair"></div>
+    <div id="hint-overlay">Вверх — идти | Вниз — поднять лук и целиться | Отпустить — выстрел</div>
+  </div>
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <div id="screen-menu" class="screen parchment-bg">
+    <div class="scroll-box">
+      <div class="crest">⚜️</div>
+      <h1>Герцог заказал дичь</h1>
+      <p class="subtitle">Королевская охота без права на промах</p>
+
+      <div class="menu-buttons">
+        <button id="btn-play" class="btn-medieval primary">⚔️ Играть</button>
+        <button id="btn-legend" class="btn-medieval">📜 Легенда</button>
+        <button id="btn-merchant" class="btn-medieval">💰 Барыга</button>
+        <div class="toggles-row">
+          <button id="btn-sound" class="btn-medieval toggle">🔊 Звук: ВКЛ</button>
+          <button id="btn-music" class="btn-medieval toggle">🎵 Музыка: ВКЛ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВЫБОР УРОВНЕЙ -->
+  <div id="screen-levels" class="screen parchment-bg hidden">
+    <div class="scroll-box">
+      <h2>Указы Его Светлости</h2>
+      <div id="levels-list" class="levels-grid"></div>
+      <button id="btn-back-menu" class="btn-medieval">← Назад</button>
+    </div>
+  </div>
+
+  <!-- ПРЕВЬЮ КАРТЫ ПЕРЕД ОХОТОЙ -->
+  <div id="screen-map" class="screen parchment-bg hidden">
+    <div class="scroll-box">
+      <h2 id="map-title">Уровень 1</h2>
+      <p id="map-desc" class="desc-text"></p>
+      <canvas id="map-preview-canvas" width="300" height="300"></canvas>
+      <div class="map-legend">
+        <span>🔵 Охотник</span>
+        <span>🟠 Зона дичи</span>
+        <span>🌿 Кусты (шум!)</span>
+        <span>🌲 Препятствия</span>
+      </div>
+      <div class="row-buttons">
+        <button id="btn-back-levels" class="btn-medieval">← Карта указов</button>
+        <button id="btn-start-hunt" class="btn-medieval primary">🏹 На охоту!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЛЕГЕНДА (ЗАГЛУШКА) -->
+  <div id="screen-legend" class="screen parchment-bg hidden">
+    <div class="scroll-box">
+      <h2>📜 Легенда</h2>
+      <p class="desc-text">
+        Его Светлость Герцог изволят пировать. Твоя задача — выследить дичь в лесу и добыть её одним точным выстрелом.<br><br>
+        <b>Управление:</b><br>
+        • Коснись экрана (или зажми ЛКМ) и тяни <b>вверх</b>, чтобы идти. Сдвигай влево/вправо для поворота.<br>
+        • Тяни <b>вниз</b>, чтобы поднять лук и прицелиться остриём стрелы. Води пальцем по экрану для наводки.<br>
+        • Отпусти палец — выстрел!
+      </p>
+      <button class="btn-medieval btn-close-modal">Понятно</button>
+    </div>
+  </div>
+
+  <!-- БАРЫГА (ЗАГЛУШКА) -->
+  <div id="screen-merchant" class="screen parchment-bg hidden">
+    <div class="scroll-box">
+      <h2>💰 Лавка Барыги</h2>
+      <p class="desc-text">
+        «Эй, следопыт! Скоро я завезу снадобье <b>Охотничьего Чутья</b>, тихие сапоги и тугие тисовые луки. Заглядывай позже!»
+      </p>
+      <button class="btn-medieval btn-close-modal">Уйти</button>
+    </div>
+  </div>
+
+  <!-- РЕЗУЛЬТАТ ОХОТЫ (ПОБЕДА / ПОРАЖЕНИЕ) -->
+  <div id="screen-result" class="screen hidden">
+    <div class="scroll-box">
+      <h2 id="result-title">Победа!</h2>
+      <p id="result-text" class="desc-text"></p>
+      <div class="row-buttons">
+        <button id="btn-retry" class="btn-medieval primary">🔄 Заново</button>
+        <button id="btn-result-menu" class="btn-medieval">К уровням</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
